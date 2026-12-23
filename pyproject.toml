@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cronlite"
+version = "1.0.0"
+description = "時間のかかる処理を預かり、cron で順番に実行するツール"
+readme = "README.md"
+requires-python = ">=3.7"
+authors = [{ name = "門王" }]
+dependencies = []
+
+[project.urls]
+Homepage = "https://monou-jp.github.io/cronlite/"
+Repository = "https://github.com/monou-jp/cronlite"
+
+[project.scripts]
+cronlite = "cronlite:main"
+
+[tool.setuptools]
+py-modules = ["cronlite"]
