@@ -18,15 +18,22 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        python: ["3.9", "3.11", "3.13"]
+        python: ["3.11", "3.13"]
         include:
-          - os: ubuntu-latest
+          # 古い Python は、ビルドが用意されている環境で動かす
+          - os: ubuntu-24.04
             python: "3.8"
+          - os: ubuntu-24.04
+            python: "3.9"
+          - os: windows-latest
+            python: "3.9"
+          - os: macos-latest
+            python: "3.9"
           - os: ubuntu-latest
             python: "3.14"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - name: Compile
@@ -46,8 +53,8 @@ jobs:
   package:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
       - name: Install from source
