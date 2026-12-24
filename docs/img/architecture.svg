@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" role="img" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP','Yu Gothic UI',Meiryo,sans-serif"><title>仕組み: 画面のプログラムが SQLite に預け、cron から呼ばれた cronlite work が1件ずつ別のプロセスで実行する</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0b5c7a"/></marker></defs>
+<rect width="960" height="330" fill="#fff"/>
+<!-- Web -->
+<rect x="10" y="60" width="240" height="190" rx="10" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/>
+<text x="130" y="95" text-anchor="middle" font-size="19" font-weight="700" fill="#1b2a36">画面のプログラム</text>
+<text x="130" y="120" text-anchor="middle" font-size="14" fill="#526371">Web アプリ・CGI・スクリプト</text>
+<rect x="34" y="140" width="192" height="36" rx="6" fill="#fff" stroke="#b9c6d0"/><text x="130" y="164" text-anchor="middle" font-size="15" font-family="Consolas,Menlo,monospace" fill="#0b5c7a">q.add("make_report")</text>
+<rect x="34" y="190" width="192" height="36" rx="6" fill="#fff" stroke="#b9c6d0"/><text x="130" y="214" text-anchor="middle" font-size="15" font-family="Consolas,Menlo,monospace" fill="#0b5c7a">q.get(番号)</text>
+<!-- arrows web<->db -->
+<path d="M252 158H352" stroke="#0b5c7a" stroke-width="2.5" fill="none" marker-end="url(#a)"/><text x="302" y="148" text-anchor="middle" font-size="14" fill="#1b2a36">預ける</text>
+<path d="M352 208H252" stroke="#0b5c7a" stroke-width="2.5" fill="none" marker-end="url(#a)" stroke-dasharray="6 4"/><text x="302" y="232" text-anchor="middle" font-size="14" fill="#1b2a36">進み具合</text>
+<!-- DB cylinder -->
+<path d="M360 90v150c0 16 50 28 110 28s110-12 110-28V90" fill="#fff8e6" stroke="#b07d00" stroke-width="1.5"/>
+<ellipse cx="470" cy="90" rx="110" ry="28" fill="#ffefc2" stroke="#b07d00" stroke-width="1.5"/>
+<text x="470" y="96" text-anchor="middle" font-size="18" font-weight="700" fill="#1b2a36">jobs.db</text>
+<text x="470" y="150" text-anchor="middle" font-size="15" fill="#1b2a36">SQLite（1ファイル）</text>
+<text x="470" y="180" text-anchor="middle" font-size="14" fill="#526371">待ち・実行中・完了</text>
+<text x="470" y="202" text-anchor="middle" font-size="14" fill="#526371">失敗・取消・結果</text>
+<text x="470" y="236" text-anchor="middle" font-size="13" fill="#526371">再起動しても消えない</text>
+<!-- worker -->
+<rect x="690" y="10" width="260" height="56" rx="10" fill="#16222c"/><text x="820" y="44" text-anchor="middle" font-size="16" font-family="Consolas,Menlo,monospace" fill="#e2e8ee">cron  * * * * *</text>
+<path d="M820 68V92" stroke="#0b5c7a" stroke-width="2.5" fill="none" marker-end="url(#a)"/><text x="832" y="86" font-size="13" fill="#526371">1分ごとに起動</text>
+<rect x="690" y="96" width="260" height="70" rx="10" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/>
+<text x="820" y="126" text-anchor="middle" font-size="16" font-weight="700" font-family="Consolas,Menlo,monospace" fill="#0b5c7a">cronlite work</text>
+<text x="820" y="152" text-anchor="middle" font-size="13" fill="#526371">同時に1つだけ・50秒で区切る</text>
+<path d="M682 131H588" stroke="#0b5c7a" stroke-width="2.5" fill="none" marker-end="url(#a)" marker-start="url(#a)"/><text x="635" y="121" text-anchor="middle" font-size="14" fill="#1b2a36">取り出す</text><text x="635" y="152" text-anchor="middle" font-size="14" fill="#1b2a36">記録する</text>
+<path d="M820 168V196" stroke="#0b5c7a" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+<rect x="690" y="200" width="260" height="120" rx="10" fill="#fff" stroke="#0b5c7a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="820" y="226" text-anchor="middle" font-size="15" font-weight="700" fill="#1b2a36">別のプロセスで1件ずつ</text>
+<rect x="712" y="240" width="216" height="30" rx="6" fill="#eef5f8"/><text x="820" y="261" text-anchor="middle" font-size="14" font-family="Consolas,Menlo,monospace" fill="#1b2a36">jobs.py の make_report()</text>
+<text x="820" y="296" text-anchor="middle" font-size="13" fill="#526371">時間切れ・異常終了でも次へ進む</text>
+<text x="130" y="290" text-anchor="middle" font-size="13" fill="#526371">すぐ返るので、画面は待たされない</text>
+</svg>

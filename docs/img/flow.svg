@@ -1,1 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 170" role="img" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP',Meiryo,sans-serif"><title>使い方の流れ: 預ける → 動かす → 知らせる</title><rect width="960" height="170" fill="#fff"/><rect x="10" y="10" width="280" height="150" rx="8" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/><circle cx="42" cy="45" r="16" fill="#0b5c7a"/><text x="42" y="51" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">1</text><text x="70" y="52" font-size="20" font-weight="700" fill="#1b2a36">預ける</text><text x="28" y="92" font-size="16" fill="#1b2a36">画面からは Queue.add で預ける</text><text x="28" y="118" font-size="16" fill="#1b2a36">だけ。すぐ返る</text><path d="M298 85h22m-8 -7l8 7l-8 7" fill="none" stroke="#0b5c7a" stroke-width="2.5"/><rect x="330" y="10" width="280" height="150" rx="8" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/><circle cx="362" cy="45" r="16" fill="#0b5c7a"/><text x="362" y="51" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">2</text><text x="390" y="52" font-size="20" font-weight="700" fill="#1b2a36">動かす</text><text x="348" y="92" font-size="16" fill="#1b2a36">cron が1分ごとに、順番に実行</text><path d="M618 85h22m-8 -7l8 7l-8 7" fill="none" stroke="#0b5c7a" stroke-width="2.5"/><rect x="650" y="10" width="280" height="150" rx="8" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/><circle cx="682" cy="45" r="16" fill="#0b5c7a"/><text x="682" y="51" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">3</text><text x="710" y="52" font-size="20" font-weight="700" fill="#1b2a36">知らせる</text><text x="668" y="92" font-size="16" fill="#1b2a36">失敗したらやり直し、だめなら通</text><text x="668" y="118" font-size="16" fill="#1b2a36">知</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 170" role="img" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP','Yu Gothic UI',Meiryo,sans-serif"><title>使い方の流れ: 預ける → 動かす → 知らせる</title>
+<rect width="960" height="170" fill="#fff"/>
+<g>
+<rect x="10" y="10" width="280" height="150" rx="8" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/><circle cx="42" cy="45" r="16" fill="#0b5c7a"/><text x="42" y="51" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">1</text><text x="70" y="52" font-size="20" font-weight="700" fill="#1b2a36">預ける</text>
+<text x="28" y="94" font-size="16" fill="#1b2a36">画面からは Queue.add で</text><text x="28" y="120" font-size="16" fill="#1b2a36">預けるだけ。すぐ返る</text>
+</g>
+<path d="M298 85h22m-8 -7l8 7l-8 7" fill="none" stroke="#0b5c7a" stroke-width="2.5"/>
+<g>
+<rect x="330" y="10" width="280" height="150" rx="8" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/><circle cx="362" cy="45" r="16" fill="#0b5c7a"/><text x="362" y="51" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">2</text><text x="390" y="52" font-size="20" font-weight="700" fill="#1b2a36">動かす</text>
+<text x="348" y="94" font-size="16" fill="#1b2a36">cron が1分ごとに呼び出し、</text><text x="348" y="120" font-size="16" fill="#1b2a36">1件ずつ順番に実行</text>
+</g>
+<path d="M618 85h22m-8 -7l8 7l-8 7" fill="none" stroke="#0b5c7a" stroke-width="2.5"/>
+<g>
+<rect x="650" y="10" width="280" height="150" rx="8" fill="#eef5f8" stroke="#0b5c7a" stroke-width="1.5"/><circle cx="682" cy="45" r="16" fill="#0b5c7a"/><text x="682" y="51" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">3</text><text x="710" y="52" font-size="20" font-weight="700" fill="#1b2a36">知らせる</text>
+<text x="668" y="94" font-size="16" fill="#1b2a36">失敗したら間をあけてやり直し、</text><text x="668" y="120" font-size="16" fill="#1b2a36">だめなら cron のメールで通知</text>
+</g>
+</svg>

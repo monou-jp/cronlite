@@ -4,19 +4,39 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cronlite"
-version = "1.0.0"
-description = "時間のかかる処理を預かり、cron で順番に実行するツール"
+dynamic = ["version"]
+description = "時間のかかる処理を預かり、cron で順番に実行するツール（SQLite・1ファイル・依存なし・常駐なし）"
 readme = "README.md"
 requires-python = ">=3.7"
+license = { text = "BSD-3-Clause" }
 authors = [{ name = "門王" }]
+keywords = ["cron", "job queue", "task queue", "sqlite", "background jobs", "shared hosting"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: BSD License",
+  "Natural Language :: Japanese",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: System :: Distributed Computing",
+  "Topic :: Utilities",
+]
 dependencies = []
 
 [project.urls]
 Homepage = "https://monou-jp.github.io/cronlite/"
 Repository = "https://github.com/monou-jp/cronlite"
+Issues = "https://github.com/monou-jp/cronlite/issues"
+Changelog = "https://github.com/monou-jp/cronlite/blob/main/CHANGELOG.md"
 
 [project.scripts]
 cronlite = "cronlite:main"
 
 [tool.setuptools]
 py-modules = ["cronlite"]
+
+[tool.setuptools.dynamic]
+version = { attr = "cronlite.__version__" }

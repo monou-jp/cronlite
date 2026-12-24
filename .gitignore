@@ -1,9 +1,55 @@
+# Python
 __pycache__/
-*.pyc
-.idea/
-.vscode/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+wheels/
+*.egg-info/
+*.egg
+.eggs/
+pip-wheel-metadata/
+.installed.cfg
+
+# 仮想環境
 venv/
 .venv/
-dist/
-build/
-*.egg-info/
+env/
+ENV/
+.python-version
+
+# テスト・カバレッジ
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+.mypy_cache/
+.ruff_cache/
+
+# cronlite の DB（仕事の引数やエラーが入るため、誤ってコミットしない）
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# サンプルを動かしたときにできるもの
+examples/output/
+
+# エディタ・IDE
+.idea/
+.vscode/
+*.swp
+*~
+*.sublime-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

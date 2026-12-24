@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 325" role="img" font-family="'Hiragino Sans','Noto Sans JP','Noto Sans CJK JP','Yu Gothic UI',Meiryo,sans-serif"><title>仕事の状態: 待ち → 実行中 → 完了。失敗したら間をあけて待ちに戻り、上限に達すると失敗。待ちは取り消せる。失敗・取消は retry で待ちに戻せる</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3d4f5c"/></marker></defs>
+<rect width="960" height="325" fill="#fff"/>
+<g font-size="18" font-weight="700" text-anchor="middle" fill="#1b2a36">
+<rect x="40" y="110" width="150" height="60" rx="30" fill="#fff4d6" stroke="#b07d00" stroke-width="1.5"/><text x="115" y="140">待ち</text><text x="115" y="160" font-size="12" font-weight="400" font-family="Consolas,monospace" fill="#526371">wait</text>
+<rect x="340" y="110" width="150" height="60" rx="30" fill="#dcecff" stroke="#2f6fb5" stroke-width="1.5"/><text x="415" y="140">実行中</text><text x="415" y="160" font-size="12" font-weight="400" font-family="Consolas,monospace" fill="#526371">run</text>
+<rect x="680" y="40" width="150" height="60" rx="30" fill="#dcf5e3" stroke="#2c8a4b" stroke-width="1.5"/><text x="755" y="70">完了</text><text x="755" y="90" font-size="12" font-weight="400" font-family="Consolas,monospace" fill="#526371">done</text>
+<rect x="680" y="180" width="150" height="60" rx="30" fill="#fde1e1" stroke="#c0392b" stroke-width="1.5"/><text x="755" y="210">失敗</text><text x="755" y="230" font-size="12" font-weight="400" font-family="Consolas,monospace" fill="#526371">fail</text>
+<rect x="40" y="225" width="150" height="60" rx="30" fill="#eceff1" stroke="#7b8a95" stroke-width="1.5"/><text x="115" y="255">取消</text><text x="115" y="275" font-size="12" font-weight="400" font-family="Consolas,monospace" fill="#526371">cancel</text>
+</g>
+<g stroke="#3d4f5c" stroke-width="2" fill="none">
+<path d="M192 132H336" marker-end="url(#a)"/>
+<path d="M492 128L676 78" marker-end="url(#a)"/>
+<path d="M492 152L676 202" marker-end="url(#a)"/>
+<path d="M415 108C415 40 115 40 115 106" marker-end="url(#a)" stroke-dasharray="6 4"/>
+<path d="M115 172V221" marker-end="url(#a)"/>
+<path d="M755 242V310H18V140H36" marker-end="url(#a)" stroke-dasharray="2 5" stroke-linecap="round"/><path d="M40 255H18" stroke-dasharray="2 5" stroke-linecap="round"/>
+</g>
+<g font-size="14" fill="#1b2a36">
+<text x="264" y="124" text-anchor="middle">cron が取り出す</text>
+<text x="575" y="88" text-anchor="middle">成功</text>
+<text x="600" y="168">上限まで失敗</text>
+<text x="265" y="34" text-anchor="middle">失敗したら 1分・2分・4分…あけてやり直し</text>
+<text x="125" y="202">cancel</text>
+<text x="470" y="302" text-anchor="middle">retry でもう一度待ちへ（失敗・取消から）</text>
+</g>
+</svg>
